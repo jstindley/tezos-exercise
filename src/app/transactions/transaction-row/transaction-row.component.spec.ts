@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { TransactionRowComponent } from './transaction-row.component';
 
@@ -6,7 +6,7 @@ describe('TransactionRowComponent', () => {
   let component: TransactionRowComponent;
   let fixture: ComponentFixture<TransactionRowComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ TransactionRowComponent ]
     })
@@ -16,6 +16,13 @@ describe('TransactionRowComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(TransactionRowComponent);
     component = fixture.componentInstance;
+    component.transaction = {
+      row_id: 1,
+      type: 'Received',
+      amount: 1,
+      date: 0,
+      address: 'tz1example'
+    };
     fixture.detectChanges();
   });
 

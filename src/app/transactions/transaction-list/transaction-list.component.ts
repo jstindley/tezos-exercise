@@ -7,16 +7,18 @@ import { TransactionSource } from '../datasource';
 
 @Component({
   selector: 'app-transaction-list',
+  standalone: false,
   templateUrl: './transaction-list.component.html',
   styleUrls: ['./transaction-list.component.scss']
 })
 export class TransactionListComponent implements OnInit {
   transactions$: Observable<Transaction[]>;
+  transactions: TransactionSource;
 
   constructor(private store: Store<State>) { }
-  transactions = new TransactionSource(this.store);
 
   ngOnInit(): void {
+    this.transactions = new TransactionSource(this.store);
   }
 
 }

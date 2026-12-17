@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { ShellComponent } from 'src/app/home/shell/shell.component';
+import { ShellComponent } from './home/shell/shell.component';
 
 const routes: Routes = [
   {

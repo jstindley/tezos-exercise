@@ -1,8 +1,8 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { TransactionsService } from '../services/transactions.service';
 import * as TransactionActions from './transaction.actions';
-import { mergeMap, map, catchError, concatMap } from 'rxjs/operators';
+import { map, catchError, concatMap } from 'rxjs/operators';
 import { of } from 'rxjs';
 import { Transaction } from '../transaction';
 import { Store } from '@ngrx/store';
@@ -12,9 +12,9 @@ import { getCursor } from './transaction.selectors';
 @Injectable()
 export class TransactionEffects {
 
-    constructor( private actions$: Actions,
-                 private transactionsService: TransactionsService,
-                 private store: Store<State>){}
+    private actions$ = inject(Actions);
+    private transactionsService = inject(TransactionsService);
+    private store = inject(Store<State>);
 
     loadTransactions$ = createEffect(() => {
         return this.actions$.pipe(
@@ -52,7 +52,7 @@ export class TransactionEffects {
             transformedTransactions.push(
                 {
                     row_id: transaction[0],
-                    type: transaction[1] = 'transaction' ? 'Received' : transaction[1],
+                    type: transaction[1] === 'transaction' ? 'Received' : transaction[1],
                     amount: transaction[2],
                     date: transaction[3],
                     address: transaction[4]
